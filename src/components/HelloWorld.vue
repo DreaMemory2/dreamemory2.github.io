@@ -1,13 +1,23 @@
 <script setup>
 import { ref } from 'vue'
+import request from '../request'
 import viteLogo from '../assets/vite.svg'
 import heroImg from '../assets/hero.png'
 import vueLogo from '../assets/vue.svg'
 
 const count = ref(0)
+const msg = ref('')
+
+async function getHello() {
+  const res = await request.get('/test')
+  msg.value = res.data
+}
+getHello()
+
 </script>
 
 <template>
+  <div>后端返回：{{ msg }}</div>
   <section id="center">
     <div class="hero">
       <img :src="heroImg" class="base" width="170" height="179" alt="" />
